@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "author": "Anonymous maker",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": -124.8, "left": 91.24, "attrs": {} },
+    {
+      "type": "wokwi-gas-sensor",
+      "id": "gas1",
+      "top": -244,
+      "left": -73.9,
+      "rotate": 90,
+      "attrs": {}
+    },
+    { "type": "wokwi-dht22", "id": "dht1", "top": -114.9, "left": 273, "attrs": {} },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": 105.6,
+      "left": 9.6,
+      "rotate": 180,
+      "attrs": { "volume": "0.1" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": 126.4,
+      "left": 253.8,
+      "rotate": 180,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r3",
+      "top": 91.2,
+      "left": 239.45,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r4",
+      "top": 91.2,
+      "left": 297.05,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led2",
+      "top": 126.4,
+      "left": 311.4,
+      "rotate": 180,
+      "attrs": { "color": "limegreen" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "esp:4", "dht1:SDA", "white", [ "h0" ] ],
+    [ "esp:3V3", "dht1:VCC", "red", [ "h-9.45", "v-38.4", "h182.4", "v134.4" ] ],
+    [ "dht1:GND", "esp:GND.2", "black", [ "v9.6", "h-76.8", "v-96", "h9.6" ] ],
+    [ "esp:26", "bz1:2", "green", [ "h0" ] ],
+    [ "bz1:1", "esp:GND.1", "black", [ "v0" ] ],
+    [ "led1:A", "r3:2", "green", [ "v0" ] ],
+    [ "r3:1", "esp:18", "#8f4814", [ "h-57.6", "v-86.4" ] ],
+    [ "led2:A", "r4:2", "green", [ "v0" ] ],
+    [ "r4:1", "esp:19", "limegreen", [ "h0", "v-19.2", "h-105.6", "v-76.8" ] ],
+    [ "led1:C", "esp:GND.3", "black", [ "v-96", "h-48.4", "v-76.8" ] ],
+    [ "led1:C", "led2:C", "black", [ "v0" ] ],
+    [ "esp:5V", "gas1:VCC", "red", [ "h-143.85", "v-220.8" ] ],
+    [ "gas1:GND", "esp:GND.1", "black", [ "v134.4", "h-18.4", "v67.2" ] ],
+    [ "gas1:AOUT", "esp:34", "blue", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}
